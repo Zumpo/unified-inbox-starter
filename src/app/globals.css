@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root,
+[data-theme="dark"] {
+  --bg-app: #0b0c0e;
+  --bg-rail: #0f1115;
+  --bg-list: #111318;
+  --bg-surface: #15181f;
+  --bg-elevated: #1b1f28;
+  --bg-bubble-in: #171a21;
+  --bg-bubble-out: #1d4ed8;
+  --bg-note: rgba(245, 158, 11, 0.08);
+  --bg-hover: rgba(255, 255, 255, 0.042);
+  --bg-selected: rgba(59, 130, 246, 0.115);
+  --border-hairline: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-note: rgba(245, 158, 11, 0.28);
+  --text-primary: #f3f4f6;
+  --text-secondary: #a1a8b8;
+  --text-muted: #6c7486;
+  --text-on-accent: #ffffff;
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.075), 0 4px 16px -4px rgba(0, 0, 0, 0.45);
+  --shadow-popover: 0 0 0 1px rgba(255, 255, 255, 0.11), 0 16px 38px -10px rgba(0, 0, 0, 0.72);
+  --shadow-composer: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 8px 24px -10px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-app: #f7f8fa;
+  --bg-rail: #f1f3f6;
+  --bg-list: #f9fafb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-bubble-in: #f1f4f8;
+  --bg-bubble-out: #2563eb;
+  --bg-note: rgba(245, 158, 11, 0.1);
+  --bg-hover: rgba(15, 23, 42, 0.04);
+  --bg-selected: rgba(37, 99, 235, 0.085);
+  --border-hairline: rgba(15, 23, 42, 0.085);
+  --border-strong: rgba(15, 23, 42, 0.15);
+  --border-note: rgba(217, 119, 6, 0.3);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-on-accent: #ffffff;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --shadow-card: 0 0 0 1px rgba(15, 23, 42, 0.075), 0 2px 8px -2px rgba(15, 23, 42, 0.06);
+  --shadow-popover: 0 0 0 1px rgba(15, 23, 42, 0.1), 0 14px 32px -8px rgba(15, 23, 42, 0.16);
+  --shadow-composer: 0 0 0 1px rgba(15, 23, 42, 0.1), 0 6px 20px -8px rgba(15, 23, 42, 0.1);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pressable {
+  transition-property: transform, background-color, border-color, color, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.pressable:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.smooth-surface {
+  transition-property: background-color, border-color, color, opacity, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.icon-crossfade {
+  transition-property: opacity, transform, filter;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.kbd-cap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-muted);
+  background: var(--bg-hover);
+  box-shadow: inset 0 0 0 1px var(--border-hairline);
+}
+
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-message-in {
+  animation: messageIn 220ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: toastIn 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.inbox-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.inbox-scroll:hover {
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.inbox-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.inbox-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.inbox-scroll::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 999px;
+}
+
+.inbox-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+}
